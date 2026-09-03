@@ -19,23 +19,26 @@ PC / serveur LAN
        ├─ GET /api/pack
        ├─ GET /api/session
        ├─ GET /api/interfaces
+       ├─ GET /api/wifi
        └─ fichiers statiques client/  (dont /control)
 ```
 
 Le panneau **`http://localhost:8787/control`** est la porte d'entrée côté PC :
-il détecte les interfaces, affiche les adresses et génère les QR (impression /
-export JPEG).
+il détecte les interfaces, le SSID Wi-Fi, affiche les adresses et génère les
+2 QR (Wi-Fi + jeu), avec impression / export JPEG.
 
 ## Connexion par QR
 
-`curios://pair?server=http%3A%2F%2FADRESSE%3A8787&session=IDENTIFIANT`
+Le panneau présente 2 QR :
 
-1. Le joueur scanne le QR (caméra / `BarcodeDetector`).
-2. Le client enregistre `server` et `session`.
-3. Il interroge `/api/health` puis `/api/pack`.
-4. Le parcours démarre.
+1. **QR Wi-Fi** : le SSID est détecté automatiquement (`/api/wifi`) ; saisir
+   le mot de passe génère un QR de connexion Wi-Fi.
+2. **QR jeu** : l'adresse `http://IP:8787` — le téléphone ouvre l'app une fois
+   connecté au Wi-Fi.
 
-## Interfaces préparées (non implémentées en v0.2.0)
+Le client extrait l'adresse, contacte `/api/health`, puis `/api/pack`.
+
+## Interfaces préparées (non implémentées en v0.3.0)
 
 - **Rôles** joueur / animateur,
 - **Équipes** et identité des joueurs,
@@ -53,5 +56,5 @@ export JPEG).
 - Sessions multi-joueurs synchronisées en temps réel.
 - Administration (invitations, contenus, statuts).
 
-Rien de ceci n'est implémenté dans Cur!Os-MS v0.2.0 : c'est un prototype
+Rien de ceci n'est implémenté dans Cur!Os-MS v0.3.0 : c'est un prototype
 fonctionnel, pas une maquette statique.

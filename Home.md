@@ -7,7 +7,7 @@ accéléromètre pour les mouvements, vibration pour les retours discrets et
 caméra pour scanner un QR de session.
 
 - Dépôt : `https://github.com/ducybrobin-ux/curios-ms`
-- Version courante : **v0.2.0** (SemVer)
+- Version courante : **v0.3.0** (SemVer)
 - Licence : **AGPL-3.0**
 
 > Ce dépôt est un **prototype joueur + serveur minimal**. Il ne reproduit pas le
@@ -17,8 +17,9 @@ caméra pour scanner un QR de session.
 
 ## Démarrage ultra simple (Windows)
 
-Double-clic sur `Lancer-Serveur.cmd` : le serveur démarre et ouvre le panneau de
-contrôle. C'est tout.
+Double-clic sur `Lancer-Serveur.cmd` : le script détecte Python, **ouvre le
+pare-feu** (port 8787, UAC si nécessaire), vérifie le Wi-Fi et démarre le
+serveur + ouvre le panneau de contrôle. C'est tout.
 
 En ligne de commande :
 
@@ -26,9 +27,10 @@ En ligne de commande :
 python server/server.py --host 0.0.0.0 --port 8787 --open
 ```
 
-Ouvre ensuite le panneau **`http://localhost:8787/control`** : il détecte les
-interfaces (Wi-Fi, Bluetooth, Ethernet...), affiche les adresses et génère les
-**QR à imprimer / exporter en JPEG**.
+Le panneau **`http://localhost:8787/control`** présente exactement **2 QR** :
+1. **QR Wi-Fi** — SSID détecté automatiquement, saisir le mot de passe pour
+   connecter le téléphone.
+2. **QR jeu** — URL du serveur mobile (`http://IP:8787`).
 
 ## Pages
 

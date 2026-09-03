@@ -24,8 +24,9 @@ cd curios-ms
 
 ### Le plus simple (Windows)
 
-Double-clic sur **`Lancer-Serveur.cmd`** : le serveur démarre sur `0.0.0.0:8787`
-et ouvre automatiquement le panneau de contrôle dans le navigateur.
+Double-clic sur **`Lancer-Serveur.cmd`** : le script détecte Python, **ouvre
+automatiquement le pare-feu** (port 8787, demande UAC si nécessaire), vérifie
+le Wi-Fi et démarre le serveur + ouvre le panneau de contrôle.
 
 ### En ligne de commande (toutes plates-formes)
 
@@ -43,24 +44,24 @@ La sortie détecte automatiquement les interfaces réseau (Wi-Fi, Bluetooth,
 Ethernet, ...) :
 
 ```
-Cur!Os-MS v0.2.0 — serveur : http://0.0.0.0:8787
+Cur!Os-MS v0.3.0 — serveur : http://0.0.0.0:8787
   Panneau de contrôle : http://localhost:8787/control
   Adresses réseau détectées :
     Wi-Fi : http://192.168.1.42:8787
+  SSID : MonReseauWiFi
 ```
 
 ## Le panneau de contrôle serveur
 
-Ouvre **`http://localhost:8787/control`**. Il affiche côté PC :
+Ouvre **`http://localhost:8787/control`**. Il affiche exactement **2 QR** :
 
-- l'état du serveur et sa version,
-- chaque **interface réseau détectée** avec son adresse et **2 QR générés à la
-  volée** : la fiche mobile (`/`) et le QR de « pairing »
-  (`curios://pair?server=...&session=...`),
-- les boutons :
-  - **[Imprimer / PDF]** : imprime les QR pour les distribuer,
-  - **[Export JPEG]** : télécharge une feuille `curios-ms-connexion-*.jpg`,
-  - **[Session suivante]** : régénère un identifiant de session.
+1. **QR Wi-Fi** — le SSID est détecté automatiquement (`/api/wifi`) ; saisir
+   le mot de passe (optionnel) génère le QR réseau.
+2. **QR jeu** — l'adresse du serveur (`http://IP:8787`).
+
+Boutons :
+- **[Imprimer / PDF]** : imprime les 2 QR,
+- **[Export JPEG]** : télécharge `curios-ms-qr.jpg` prête à imprimer.
 
 ## Tests
 
@@ -68,16 +69,15 @@ Ouvre **`http://localhost:8787/control`**. Il affiche côté PC :
 python -m unittest discover -s tests -v
 ```
 
-Couvre le serveur (health, pack, session, interfaces, control, statique, 404)
-et le format du pack (structures, références missions/notions, coordonnées
+Couvre le serveur (health, pack, session, interfaces, wifi, control, statique,
+404) et le format du pack (structures, références missions/notions, coordonnées
 réelles).
 
 ## Dépannage rapide
 
 | Problème | Cause | Solution |
 | --- | --- | --- |
-| Le téléphone n'ouvre pas la page | Réseaux différents | Même Wi-Fi ; le panneau affiche la bonne adresse |
-| **Windows Firewall** bloque | Règle entrante absente | `New-NetFirewallRule -DisplayName "Cur!Os-MS 8787" -Direction Inbound -Protocol TCP -LocalPort 8787 -Action Allow` |
+| Le téléphone n'ouvre pas la page | Réseaux différents / pare-feu | Même Wi-Fi ; autoriser le port 8787 (admin) : `netsh advfirewall firewall add rule name="CurOsMS 8787" dir=in action=allow protocol=TCP localport=8787` — fait auto par `Lancer-Serveur.cmd` |
 | GPS/caméra refusés | Contexte non sécurisé | Nécessite HTTPS ; voir [[Capteurs et sécurité]] |
 | Caméra indisponible | `BarcodeDetector` absent | Utiliser Chrome/Edge récent |
 | Port occupé | Autre service sur 8787 | `--port 8788` (mettre à jour le QR) |
