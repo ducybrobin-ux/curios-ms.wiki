@@ -1,0 +1,1 @@
+*Cur!Os-MS • prototype mobile dérivé de Cur!Os • licence AGPL-3.0*
